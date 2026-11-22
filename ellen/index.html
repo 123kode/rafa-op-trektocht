@@ -1171,13 +1171,18 @@
       jsonp(KAARS_API + '?type=aantal', function(r){ if (r && r.ok && typeof r.n === 'number'){ totaal = r.n; draw(); } });
     }
     var km = document.getElementById('kaarsMsg'), kto = 0;
-    function toast(txt, sub){ km.innerHTML = ''; var e1 = document.createElement('span'), e2 = document.createElement('span'); e1.className = 'k1'; e2.className = 'k2'; e1.textContent = sub ? txt : 'Jouw kaarsje voor Ellen'; e2.textContent = sub || txt; km.appendChild(e1); km.appendChild(e2); km.classList.add('zie'); clearTimeout(kto); kto = setTimeout(function(){ km.classList.remove('zie'); }, 3500); }
+    function toast(txt, sub, ms){ km.innerHTML = ''; var e1 = document.createElement('span'), e2 = document.createElement('span'); e1.className = 'k1'; e2.className = 'k2'; e1.textContent = sub ? txt : 'Jouw kaarsje voor Ellen'; e2.textContent = sub || txt; km.appendChild(e1); km.appendChild(e2); km.classList.add('zie'); clearTimeout(kto); kto = setTimeout(function(){ km.classList.remove('zie'); }, ms || 3500); }
     function rest(){
       var m = Math.max(0, Math.ceil((DUUR - (Date.now() - t0)) / 60000)), u = Math.floor(m / 60); m = m % 60;
       return 'brandt nog ' + (u ? u + ' uur' + (m ? ' ' + m + ' min' : '') : (m ? m + ' min' : 'even'));
     }
     function zetRest(){ document.getElementById('ktr').textContent = t0 ? 'Jouw kaarsje ' + rest() + '.' : ''; }
     var khot = document.getElementById('kaars');
+    // Op telefoon en tablet bestaat hoveren niet: een tik op de kaars toont dan dezelfde uitleg als de tooltip.
+    khot.addEventListener('click', function(){
+      if (matchMedia('(hover:hover) and (min-width:600px)').matches) return;
+      toast('Jouw kaarsje ' + (t0 ? rest() : 'brandt'), 'Na 24 uur gaat er vanzelf een nieuw kaarsje aan, als je terugkomt of de pagina open laat.', 9000);
+    });
     khot.addEventListener('mouseenter', zetRest); khot.addEventListener('focus', zetRest);
     setInterval(zetRest, 30000);
     function aansteken(){

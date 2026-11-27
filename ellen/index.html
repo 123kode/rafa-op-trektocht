@@ -1126,7 +1126,8 @@
   // KAARS_API: Google Apps Script (tabblad 'Kaarsen' in het boek-spreadsheet); telt de kaarsjes van alle bezoekers.
   (function(){
     var KAARS_API = 'https://script.google.com/macros/s/AKfycbzGMnWRZkS2mMUBPgvUjWT4hudOjZsqBgxQJ-XiBvUAXOn_0R4BnOTzxX9eEQiFult-Vw/exec', KEY = 'ellen-kaars', DUUR = 24 * 3600 * 1000;
-    var kn = document.getElementById('kaars'), kt = document.getElementById('kaarsT'), t0 = 0, totaal = null, vast = false;
+    var kn = document.getElementById('kaars'), kt = document.getElementById('kaarsT'), t0 = 0, totaal = null, vast = true; // teller blijft verborgen tot de eerste toast erin is opgenomen
+    setTimeout(function(){ vast = false; draw(); }, 15000); // vangnet
     try { var v = +localStorage.getItem(KEY); if (v && Date.now() - v < DUUR) t0 = v; } catch(e) {}
     function draw(){
       if (vast) return;

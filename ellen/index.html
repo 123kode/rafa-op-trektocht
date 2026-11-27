@@ -1176,8 +1176,11 @@
     var km = document.getElementById('kaarsMsg'), kto = 0;
     function toast(txt, sub, ms){ km.innerHTML = ''; var e1 = document.createElement('span'), e2 = document.createElement('span'); e1.className = 'k1'; e2.className = 'k2'; e1.textContent = sub ? txt : 'Jouw kaarsje voor Ellen'; e2.textContent = sub || txt; km.appendChild(e1); km.appendChild(e2); km.classList.remove('op'); km.classList.add('zie'); clearTimeout(kto); kto = setTimeout(opnemen, ms || 3500); }
     function opnemen(){
-      var t = document.getElementById('kaarsT'), a = km.getBoundingClientRect(), b = t && t.getBoundingClientRect();
-      if (b && b.width && a.width){ km.style.setProperty('--dx', (b.left + b.width / 2 - a.left - a.width / 2) + 'px'); km.style.setProperty('--dy', (b.top + b.height / 2 - a.top - a.height / 2) + 'px'); km.classList.add('op'); }
+      var sv = kt.ownerSVGElement, a = km.getBoundingClientRect(), b = sv && sv.getBoundingClientRect();
+      if (b && b.width && a.width){
+        var x = b.left + b.width * (+kt.getAttribute('x')) / 1672, y = b.top + b.height * (+kt.getAttribute('y') - 24) / 942; // midden van het getal (ook als de teller nog leeg is)
+        km.style.setProperty('--dx', (x - a.left - a.width / 2) + 'px'); km.style.setProperty('--dy', (y - a.top - a.height / 2) + 'px'); km.classList.add('op');
+      }
       km.classList.remove('zie');
       setTimeout(function(){ vast = false; draw(); }, 950);
     }

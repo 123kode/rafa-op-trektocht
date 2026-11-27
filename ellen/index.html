@@ -58,7 +58,8 @@
   .ktoast .k1{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(8.5px,2.3vw,10px);letter-spacing:.13em;text-transform:uppercase;color:#f0c79a;opacity:.85;line-height:1.2}
   .ktoast .k2{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(8.5px,2.3vw,10px);letter-spacing:.13em;text-transform:uppercase;color:#f0c79a;opacity:.85;line-height:1.2;margin-top:2px}
   .ktoast.zie{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.ktoast::before{animation:none}.ktoast{transition:opacity .2s}}
+  .ktoast.op{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.03);transition:opacity .95s ease-in,transform .95s cubic-bezier(.5,0,.75,.35)}
+  @media (prefers-reduced-motion:reduce){.ktoast::before{animation:none}.ktoast,.ktoast.op{transition:opacity .2s}.ktoast.op{transform:none}}
   .hide-teller .kn,.hide-teller .khot,.scherm.hide-video .kaarsrij{display:none}
   .video .cap .gl{filter:drop-shadow(0 0 4px rgba(255,200,130,.45)) drop-shadow(0 1px 1px rgba(60,25,5,.5))}
   .video{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(240,163,94,.18)}
@@ -1171,7 +1172,12 @@
       jsonp(KAARS_API + '?type=aantal', function(r){ if (r && r.ok && typeof r.n === 'number'){ totaal = r.n; draw(); } });
     }
     var km = document.getElementById('kaarsMsg'), kto = 0;
-    function toast(txt, sub, ms){ km.innerHTML = ''; var e1 = document.createElement('span'), e2 = document.createElement('span'); e1.className = 'k1'; e2.className = 'k2'; e1.textContent = sub ? txt : 'Jouw kaarsje voor Ellen'; e2.textContent = sub || txt; km.appendChild(e1); km.appendChild(e2); km.classList.add('zie'); clearTimeout(kto); kto = setTimeout(function(){ km.classList.remove('zie'); }, ms || 3500); }
+    function toast(txt, sub, ms){ km.innerHTML = ''; var e1 = document.createElement('span'), e2 = document.createElement('span'); e1.className = 'k1'; e2.className = 'k2'; e1.textContent = sub ? txt : 'Jouw kaarsje voor Ellen'; e2.textContent = sub || txt; km.appendChild(e1); km.appendChild(e2); km.classList.remove('op'); km.classList.add('zie'); clearTimeout(kto); kto = setTimeout(opnemen, ms || 3500); }
+    function opnemen(){
+      var t = document.getElementById('kaarsT'), a = km.getBoundingClientRect(), b = t && t.getBoundingClientRect();
+      if (b && b.width && a.width){ km.style.setProperty('--dx', (b.left + b.width / 2 - a.left - a.width / 2) + 'px'); km.style.setProperty('--dy', (b.top + b.height / 2 - a.top - a.height / 2) + 'px'); km.classList.add('op'); }
+      km.classList.remove('zie');
+    }
     function rest(){
       var m = Math.max(0, Math.ceil((DUUR - (Date.now() - t0)) / 60000)), u = Math.floor(m / 60); m = m % 60;
       return 'brandt nog ' + (u ? u + ' uur' + (m ? ' ' + m + ' min' : '') : (m ? m + ' min' : 'even'));

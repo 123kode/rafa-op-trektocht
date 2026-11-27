@@ -1126,9 +1126,10 @@
   // KAARS_API: Google Apps Script (tabblad 'Kaarsen' in het boek-spreadsheet); telt de kaarsjes van alle bezoekers.
   (function(){
     var KAARS_API = 'https://script.google.com/macros/s/AKfycbzGMnWRZkS2mMUBPgvUjWT4hudOjZsqBgxQJ-XiBvUAXOn_0R4BnOTzxX9eEQiFult-Vw/exec', KEY = 'ellen-kaars', DUUR = 24 * 3600 * 1000;
-    var kn = document.getElementById('kaars'), kt = document.getElementById('kaarsT'), t0 = 0, totaal = null;
+    var kn = document.getElementById('kaars'), kt = document.getElementById('kaarsT'), t0 = 0, totaal = null, vast = false;
     try { var v = +localStorage.getItem(KEY); if (v && Date.now() - v < DUUR) t0 = v; } catch(e) {}
     function draw(){
+      if (vast) return;
       var on = !!t0;
       var n = totaal === null ? (on ? 1 : 0) : Math.max(totaal, on ? 1 : 0);
       var txt = n === 0 ? '' : n.toLocaleString('nl-BE');
@@ -1177,6 +1178,7 @@
       var t = document.getElementById('kaarsT'), a = km.getBoundingClientRect(), b = t && t.getBoundingClientRect();
       if (b && b.width && a.width){ km.style.setProperty('--dx', (b.left + b.width / 2 - a.left - a.width / 2) + 'px'); km.style.setProperty('--dy', (b.top + b.height / 2 - a.top - a.height / 2) + 'px'); km.classList.add('op'); }
       km.classList.remove('zie');
+      setTimeout(function(){ vast = false; draw(); }, 950);
     }
     function rest(){
       var m = Math.max(0, Math.ceil((DUUR - (Date.now() - t0)) / 60000)), u = Math.floor(m / 60); m = m % 60;
@@ -1192,7 +1194,7 @@
     khot.addEventListener('mouseenter', zetRest); khot.addEventListener('focus', zetRest);
     setInterval(zetRest, 30000);
     function aansteken(){
-      t0 = Date.now(); try { localStorage.setItem(KEY, String(t0)); } catch(e) {} draw(); toast('is aangestoken en brandt 24 uur');
+      t0 = Date.now(); try { localStorage.setItem(KEY, String(t0)); } catch(e) {} vast = true; toast('is aangestoken en brandt 24 uur');
       if (KAARS_API) jsonp(KAARS_API + '?type=aan&id=' + toestel(), function(r){ if (r && r.ok && typeof r.n === 'number'){ totaal = r.n; draw(); try { localStorage.setItem('ellen-kaars-gemeld', String(t0)); } catch(e) {} } });
     }
     // Kaarsje gaat vanzelf aan bij het openen van de pagina; brandt het al, dan zegt de toast hoe lang nog.

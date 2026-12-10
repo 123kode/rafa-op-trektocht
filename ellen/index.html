@@ -146,11 +146,9 @@
   .hide-berichten .boek{display:none}
 
   /* berichten (gastenboek) */
-  .gbk{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:22px}
-  .gbk[hidden]{display:none}
-  .gbk .gblees{background:none;border:0;border-radius:0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:8px 10px}
-  .scherm .gbk,.hide-berichten .gbk{display:none}
-  .replink{text-align:center;margin-top:20px}
+  .hide-berichten #gb{display:none}
+  .replink{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:20px}
+  .replink button[hidden]{display:none}
   .replink button{background:none;border:0;color:var(--accent);opacity:.8;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;cursor:pointer;transition:opacity .2s}
   .replink button:hover,.replink button:focus-visible{opacity:1}
   .replink svg{vertical-align:-1px;margin-right:3px}
@@ -315,11 +313,9 @@
       <div class="quote" id="quote" aria-live="polite"></div>
     </div>
 
-    <div class="replink"><button type="button" id="repLink"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg> Reportages over Ellen</button></div>
-
-    <div class="gbk" id="gb" hidden>
-      <button type="button" id="gbOpen">Laat een bericht achter</button>
-      <button type="button" id="gbLees" class="gblees">Lees de berichten</button>
+    <div class="replink">
+      <button type="button" id="repLink"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg> Reportages over Ellen</button>
+      <button type="button" id="gb" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.3 4 4.8v13c3-.5 6 0 8 1.7 2-1.7 5-2.2 8-1.7v-13c-3-.5-6 0-8 1.7zM12 6.5v13"/></svg> Berichtenhoekje</button>
     </div>
   </div>
 
@@ -1300,9 +1296,8 @@
       m.hidden = true; document.body.classList.remove('gbopen');
       if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch(e) {}
     }
-    document.getElementById('gbOpen').onclick = function(){ open(false); };
+    gb.onclick = function(){ open(false, true); };
     bk.onclick = function(){ open(false, true); };
-    document.getElementById('gbLees').onclick = function(){ open(true); };
     document.getElementById('gbX').onclick = sluit;
     m.addEventListener('click', function(e){ if (e.target === m) sluit(); });
     document.addEventListener('keydown', function(e){ if (!m.hidden && e.key === 'Escape'){ e.stopPropagation(); sluit(); } }, true);
